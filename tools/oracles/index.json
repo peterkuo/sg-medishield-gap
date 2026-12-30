@@ -1,0 +1,2003 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "sg-medishield-gap",
+  "cases": [
+    {
+      "id": "sg-01-cpf-ex1-sc-ward-c-icu-6b",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "Official CPF Booklet Example 1 (p.29): SC 35, Ward C, 2 normal + 8 ICU days, Table 6B surgery"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "35",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "8600.00",
+        "surgicalTable": "6B",
+        "surgicalBillSgd": "1250.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 985000,
+        "deductiblePayableCents": 200000,
+        "coInsuranceCents": 54250,
+        "mshlPayoutCents": 730750,
+        "patientBillAfterMshlCents": 254250,
+        "medisaveUsedCents": 254250,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-02-cpf-ex2-sc-ward-a-5c-implant",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "Official CPF Booklet Example 2 (p.30): SC 60, Ward A (27% ward, 25% surg/implant), 18 normal days, 5C + $4k implant"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_a",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "60",
+        "normalWardDays": "18",
+        "icuDays": "0",
+        "wardBillSgd": "12000.00",
+        "surgicalTable": "5C",
+        "surgicalBillSgd": "8500.00",
+        "implantBillSgd": "4000.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 636500,
+        "deductiblePayableCents": 350000,
+        "coInsuranceCents": 21825,
+        "mshlPayoutCents": 264675,
+        "patientBillAfterMshlCents": 2185325,
+        "medisaveUsedCents": 1143000,
+        "cashOutOfPocketCents": 1042325
+      }
+    },
+    {
+      "id": "sg-03-cpf-ex3-pr-ward-b2-icu-6b",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "Official CPF Booklet Example 3 (p.31): PR 40, Ward B2 (50% ward, 60% surg), 52 normal + 2 ICU, 6B"
+      ],
+      "input": {
+        "residency": "pr",
+        "setting": "inpatient",
+        "wardClass": "class_b2",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "40",
+        "normalWardDays": "52",
+        "icuDays": "2",
+        "wardBillSgd": "21340.00",
+        "surgicalTable": "6B",
+        "surgicalBillSgd": "1350.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 1148000,
+        "deductiblePayableCents": 250000,
+        "coInsuranceCents": 54440,
+        "mshlPayoutCents": 843560,
+        "patientBillAfterMshlCents": 1425440,
+        "medisaveUsedCents": 1425440,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-04-sc-senior85-private-7c-implant",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC Senior 85, Private Hospital (16% ward, 10% surg/implant), $4,500 deductible, 7C + $12k implant"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "private",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "85",
+        "normalWardDays": "4",
+        "icuDays": "0",
+        "wardBillSgd": "18000.00",
+        "surgicalTable": "7C",
+        "surgicalBillSgd": "25000.00",
+        "implantBillSgd": "12000.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 658000,
+        "deductiblePayableCents": 450000,
+        "coInsuranceCents": 12900,
+        "mshlPayoutCents": 195100,
+        "patientBillAfterMshlCents": 5304900,
+        "medisaveUsedCents": 835000,
+        "cashOutOfPocketCents": 4469900
+      }
+    },
+    {
+      "id": "sg-05-sc-day-surgery-sub-limits-bind",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC 50, Subsidised Day Surgery, both $830 ward and Table 3B $1,740 limits bind"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "day_surgery",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "50",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "1200.00",
+        "surgicalTable": "3B",
+        "surgicalBillSgd": "2000.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 257000,
+        "deductiblePayableCents": 150000,
+        "coInsuranceCents": 10700,
+        "mshlPayoutCents": 96300,
+        "patientBillAfterMshlCents": 223700,
+        "medisaveUsedCents": 223700,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-06-sc-outpatient-dialysis-sub-jun2026-ded",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC 68, Subsidised Outpatient Dialysis $2,000, $1,750 limit + $500 outpatient deductible + $450+$500 MSV"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "outpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "68",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "2000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 175000,
+        "deductiblePayableCents": 50000,
+        "coInsuranceCents": 12500,
+        "mshlPayoutCents": 112500,
+        "patientBillAfterMshlCents": 87500,
+        "medisaveUsedCents": 87500,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-07-sc-2nd-claim-cross-accum-outpatient-to-b2",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "2nd claim in policy year: SC 55 Ward B2 3 days $6,000 after $500 outpatient ded / $1,750 prior claimable"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_b2",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "55",
+        "normalWardDays": "3",
+        "icuDays": "0",
+        "wardBillSgd": "6000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "500.00",
+        "priorClaimableAccumulatedSgd": "1750.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 409000,
+        "deductiblePayableCents": 200000,
+        "coInsuranceCents": 16700,
+        "mshlPayoutCents": 192300,
+        "patientBillAfterMshlCents": 407700,
+        "medisaveUsedCents": 266000,
+        "cashOutOfPocketCents": 141700
+      }
+    },
+    {
+      "id": "sg-08-sc-ward-c-1day-below-ded-balance-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC 30 Ward C 1 day ($800x1 bonus), below $2k deductible, per-component MSV $1,530 capped by $1,000 balance"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "30",
+        "normalWardDays": "1",
+        "icuDays": "0",
+        "wardBillSgd": "1500.00",
+        "surgicalTable": "1B",
+        "surgicalBillSgd": "400.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "1",
+        "availableMedisaveBalanceSgd": "1000.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 190000,
+        "deductiblePayableCents": 190000,
+        "coInsuranceCents": 0,
+        "mshlPayoutCents": 0,
+        "medisaveEligibleTotalCents": 153000,
+        "medisaveUsedCents": 100000,
+        "cashOutOfPocketCents": 90000
+      }
+    },
+    {
+      "id": "sg-09-sc-catastrophic-icu-200k-annual-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC 72 Ward B2 50 ICU days $220k bill: raw payout $210,700 capped at $200,000 policy-year limit"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_b2",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "72",
+        "normalWardDays": "0",
+        "icuDays": "50",
+        "wardBillSgd": "220000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 22000000,
+        "deductiblePayableCents": 250000,
+        "coInsuranceCents": 680000,
+        "annualCapReductionCents": 1070000,
+        "mshlPayoutCents": 20000000,
+        "medisaveUsedCents": 2000000,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-10-p0-day-surgery-7c-no-cross-alloc",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "P0-01 Codex counterexample: Day Surgery Subsidised $3,000 ward + $100 Table 7C -> MSV $830+$100=$930, Cash $2,170"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "day_surgery",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "50",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "3000.00",
+        "surgicalTable": "7C",
+        "surgicalBillSgd": "100.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 93000,
+        "deductiblePayableCents": 93000,
+        "coInsuranceCents": 0,
+        "mshlPayoutCents": 0,
+        "medisaveEligibleTotalCents": 93000,
+        "medisaveUsedCents": 93000,
+        "cashOutOfPocketCents": 217000
+      }
+    },
+    {
+      "id": "sg-11-half-cent-rounding-coinsurance-5pct",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "P2-01 half-cent rounding boundary: Ward C $5,000.10 -> 10%*$3,000 + roundHalfUp(5%*$0.10) = $300.01"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "45",
+        "normalWardDays": "5",
+        "icuDays": "0",
+        "wardBillSgd": "5000.10",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 500010,
+        "deductiblePayableCents": 200000,
+        "coIns10Cents": 30000,
+        "coIns5Cents": 1,
+        "coInsuranceCents": 30001,
+        "mshlPayoutCents": 270009,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-12-sc-ward-b1-pro-ration-34-35",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC Ward B1: 34% ward ($10k->$3,400), 35% surg ($4k->$1,400, Table 4A), total claimable $4,800, ded $2,500"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_b1",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "50",
+        "normalWardDays": "5",
+        "icuDays": "0",
+        "wardBillSgd": "10000.00",
+        "surgicalTable": "4A",
+        "surgicalBillSgd": "4000.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 34,
+        "surgicalProRationPct": 35,
+        "episodeClaimableCents": 480000,
+        "deductiblePayableCents": 250000,
+        "coInsuranceCents": 23000,
+        "mshlPayoutCents": 207000,
+        "medisaveUsedCents": 584000,
+        "cashOutOfPocketCents": 609000
+      }
+    },
+    {
+      "id": "sg-13-pr-ward-b1-pro-ration-29-30",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "PR Ward B1: 29% ward ($10k->$2,900), 30% surg ($4k->$1,200, Table 4A), total claimable $4,100, ded $2,500"
+      ],
+      "input": {
+        "residency": "pr",
+        "setting": "inpatient",
+        "wardClass": "class_b1",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "50",
+        "normalWardDays": "5",
+        "icuDays": "0",
+        "wardBillSgd": "10000.00",
+        "surgicalTable": "4A",
+        "surgicalBillSgd": "4000.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 29,
+        "surgicalProRationPct": 30,
+        "episodeClaimableCents": 410000,
+        "deductiblePayableCents": 250000,
+        "coInsuranceCents": 16000,
+        "mshlPayoutCents": 144000,
+        "medisaveUsedCents": 584000,
+        "cashOutOfPocketCents": 672000
+      }
+    },
+    {
+      "id": "sg-14-pr-ward-a-pro-ration-25-25",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "PR Ward A: 25% ward ($16k->$4,000), 25% surg ($4k->$1,000), claimable $5,000, ded $3,500, co-ins $150"
+      ],
+      "input": {
+        "residency": "pr",
+        "setting": "inpatient",
+        "wardClass": "class_a",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "50",
+        "normalWardDays": "5",
+        "icuDays": "0",
+        "wardBillSgd": "16000.00",
+        "surgicalTable": "3A",
+        "surgicalBillSgd": "4000.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 25,
+        "surgicalProRationPct": 25,
+        "episodeClaimableCents": 500000,
+        "deductiblePayableCents": 350000,
+        "coInsuranceCents": 15000,
+        "mshlPayoutCents": 135000,
+        "medisaveUsedCents": 485000,
+        "cashOutOfPocketCents": 1380000
+      }
+    },
+    {
+      "id": "sg-15-pr-private-pro-ration-16-10",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "PR Private Hospital: 16% ward ($25k->$4,000), 10% surg ($10k->$1,000), ded $3,500, co-ins $150"
+      ],
+      "input": {
+        "residency": "pr",
+        "setting": "inpatient",
+        "wardClass": "private",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "45",
+        "normalWardDays": "4",
+        "icuDays": "0",
+        "wardBillSgd": "25000.00",
+        "surgicalTable": "5A",
+        "surgicalBillSgd": "10000.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 16,
+        "surgicalProRationPct": 10,
+        "episodeClaimableCents": 500000,
+        "deductiblePayableCents": 350000,
+        "coInsuranceCents": 15000,
+        "mshlPayoutCents": 135000,
+        "medisaveUsedCents": 567000,
+        "cashOutOfPocketCents": 2798000
+      }
+    },
+    {
+      "id": "sg-16-sc-ward-c-age80-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "Age Next Birthday exact 80 boundary: Ward C deductible is $2,000"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "80",
+        "normalWardDays": "4",
+        "icuDays": "0",
+        "wardBillSgd": "4000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "annualDeductibleCents": 200000,
+        "deductiblePayableCents": 200000,
+        "coInsuranceCents": 20000,
+        "mshlPayoutCents": 180000,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-17-sc-ward-c-age81-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "Age Next Birthday exact 81 boundary: Ward C deductible steps up to $2,750"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "81",
+        "normalWardDays": "4",
+        "icuDays": "0",
+        "wardBillSgd": "4000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "annualDeductibleCents": 275000,
+        "deductiblePayableCents": 275000,
+        "coInsuranceCents": 12500,
+        "mshlPayoutCents": 112500,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-18-sc-ward-b2-age81-ded-3500",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC Aged 81 Ward B2+: deductible is $3,500"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_b2_plus",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "81",
+        "normalWardDays": "5",
+        "icuDays": "0",
+        "wardBillSgd": "5000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "annualDeductibleCents": 350000,
+        "deductiblePayableCents": 350000,
+        "coInsuranceCents": 15000,
+        "mshlPayoutCents": 135000,
+        "medisaveUsedCents": 346000,
+        "cashOutOfPocketCents": 19000
+      }
+    },
+    {
+      "id": "sg-19-sc-day-surgery-age81-ded-2000",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC Aged 81 Day Surgery Subsidised: deductible is $2,000, Table 4C $2,460 MSHL / $2,540 MSV"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "day_surgery",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "81",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "800.00",
+        "surgicalTable": "4C",
+        "surgicalBillSgd": "2400.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "annualDeductibleCents": 200000,
+        "episodeClaimableCents": 320000,
+        "deductiblePayableCents": 200000,
+        "coInsuranceCents": 12000,
+        "mshlPayoutCents": 108000,
+        "medisaveUsedCents": 212000,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-20-pr-day-surgery-sub-54-58",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "PR Day Surgery Subsidised: 54% ward ($1,000->$540), 58% surg ($3,000->$1,740, 3B), ded $1,500"
+      ],
+      "input": {
+        "residency": "pr",
+        "setting": "day_surgery",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "40",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "1000.00",
+        "surgicalTable": "3B",
+        "surgicalBillSgd": "3000.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 54,
+        "surgicalProRationPct": 58,
+        "episodeClaimableCents": 228000,
+        "deductiblePayableCents": 150000,
+        "coInsuranceCents": 7800,
+        "mshlPayoutCents": 70200,
+        "medisaveUsedCents": 257000,
+        "cashOutOfPocketCents": 72800
+      }
+    },
+    {
+      "id": "sg-21-sc-day-surgery-pub-unsub-33-25",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC Day Surgery Public Non-Sub: 33% ward ($2,000->$660), 25% surg ($4,000->$1,000, 2B), claimable $1,660"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "day_surgery",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_public_unsubsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "40",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "2000.00",
+        "surgicalTable": "2B",
+        "surgicalBillSgd": "4000.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 33,
+        "surgicalProRationPct": 25,
+        "episodeClaimableCents": 166000,
+        "deductiblePayableCents": 150000,
+        "coInsuranceCents": 1600,
+        "mshlPayoutCents": 14400,
+        "medisaveUsedCents": 195000,
+        "cashOutOfPocketCents": 390600
+      }
+    },
+    {
+      "id": "sg-22-sc-day-surgery-private-21-15",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC Day Surgery Private: 21% ward ($3,000->$630), 15% surg ($8,000->$1,200, 3C), claimable $1,830"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "day_surgery",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_private",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "40",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "3000.00",
+        "surgicalTable": "3C",
+        "surgicalBillSgd": "8000.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 21,
+        "surgicalProRationPct": 15,
+        "episodeClaimableCents": 183000,
+        "deductiblePayableCents": 150000,
+        "coInsuranceCents": 3300,
+        "mshlPayoutCents": 29700,
+        "medisaveUsedCents": 275000,
+        "cashOutOfPocketCents": 795300
+      }
+    },
+    {
+      "id": "sg-23-sc-implant-7000-cap-binds",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC Ward C: $10,000 implant capped at $7,000 MSHL limit; ward $2,000 + implant $7,000 = $9,000 claimable"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "65",
+        "normalWardDays": "3",
+        "icuDays": "0",
+        "wardBillSgd": "2000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "10000.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 900000,
+        "aboveLimitExcessCents": 300000,
+        "deductiblePayableCents": 200000,
+        "coInsuranceCents": 50000,
+        "mshlPayoutCents": 650000,
+        "medisaveUsedCents": 266000,
+        "cashOutOfPocketCents": 284000
+      }
+    },
+    {
+      "id": "sg-24-pr-outpatient-dialysis-vwo-67",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "PR Outpatient Dialysis VWO (67%): $2,000 -> $1,340 claimable, ded $500, co-ins $84, MSHL $756"
+      ],
+      "input": {
+        "residency": "pr",
+        "setting": "outpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "vwo",
+        "ageNextBirthday": "62",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "2000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 67,
+        "episodeClaimableCents": 134000,
+        "deductiblePayableCents": 50000,
+        "coInsuranceCents": 8400,
+        "mshlPayoutCents": 75600,
+        "medisaveUsedCents": 95000,
+        "cashOutOfPocketCents": 29400
+      }
+    },
+    {
+      "id": "sg-25-pr-outpatient-dialysis-private-56",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "PR Outpatient Dialysis Private (56%): $2,500 -> $1,400 claimable, ded $500, co-ins $90, MSHL $810"
+      ],
+      "input": {
+        "residency": "pr",
+        "setting": "outpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "private",
+        "ageNextBirthday": "62",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "2500.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 56,
+        "episodeClaimableCents": 140000,
+        "deductiblePayableCents": 50000,
+        "coInsuranceCents": 9000,
+        "mshlPayoutCents": 81000,
+        "medisaveUsedCents": 95000,
+        "cashOutOfPocketCents": 74000
+      }
+    },
+    {
+      "id": "sg-26-sc-outpatient-cdl-t1-sub-prior-used",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "P1-01: SC Outpatient CDL Tier 1 ($2,400 limit, $1,000 prior MSHL used, $200 prior MSV used), prior $500 ded paid"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "outpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "cancer_drug_t1",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "58",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "2000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2400.00",
+        "priorDeductiblePaidSgd": "500.00",
+        "priorClaimableAccumulatedSgd": "1000.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "1000.00",
+        "priorOutpatientMsvUsedSgd": "200.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 140000,
+        "deductiblePayableCents": 0,
+        "coInsuranceCents": 14000,
+        "mshlPayoutCents": 126000,
+        "medisaveEligibleTotalCents": 40000,
+        "medisaveUsedCents": 40000,
+        "cashOutOfPocketCents": 34000
+      }
+    },
+    {
+      "id": "sg-27-sc-outpatient-cdl-t2-nonsub-35",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC Outpatient CDL Tier 2 Non-Sub (35%): $10,000 -> $3,500 claimable (limit $9,600), ded $500, co-ins $300, MSV $1,200+$500=$1,700"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "outpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "cancer_drug_t2",
+        "outpatientTier": "non_subsidised",
+        "ageNextBirthday": "60",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "10000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "9600.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "wardProRationPct": 35,
+        "episodeClaimableCents": 350000,
+        "deductiblePayableCents": 50000,
+        "coInsuranceCents": 30000,
+        "mshlPayoutCents": 270000,
+        "medisaveUsedCents": 170000,
+        "cashOutOfPocketCents": 560000
+      }
+    },
+    {
+      "id": "sg-28-sc-outpatient-cancer-services-cal-yr",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "P1-02: SC Cancer Drug Services ($4,500/cal-yr MSHL, $600/cal-yr MSV) with $2,000 prior cal-yr MSHL used"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "outpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "cancer_services",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "55",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "3000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "2000.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 250000,
+        "deductiblePayableCents": 50000,
+        "coInsuranceCents": 20000,
+        "mshlPayoutCents": 180000,
+        "medisaveEligibleTotalCents": 110000,
+        "medisaveUsedCents": 110000,
+        "cashOutOfPocketCents": 10000
+      }
+    },
+    {
+      "id": "sg-29-sc-outpatient-radio-external-400",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC External Radiotherapy ($400 MSHL, $80 MSV), prior $500 ded paid -> $400 claimable, 10% co-ins $40, MSHL $360"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "outpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "radio_external",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "60",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "450.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "500.00",
+        "priorClaimableAccumulatedSgd": "500.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 40000,
+        "deductiblePayableCents": 0,
+        "coInsuranceCents": 4000,
+        "mshlPayoutCents": 36000,
+        "medisaveUsedCents": 8000,
+        "cashOutOfPocketCents": 1000
+      }
+    },
+    {
+      "id": "sg-30-sc-outpatient-radio-surgery-15700",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "SC Radiosurgery / PBT-4 ($15,700 MSHL, $3,750 MSV), $15,000 bill -> ded $500, co-ins $450+$250+$150=$850, MSHL $13,650"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "outpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "radio_surgery",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "60",
+        "normalWardDays": "2",
+        "icuDays": "8",
+        "wardBillSgd": "15000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 1500000,
+        "deductiblePayableCents": 50000,
+        "coIns10Cents": 45000,
+        "coIns5Cents": 25000,
+        "coIns3Cents": 15000,
+        "coInsuranceCents": 85000,
+        "mshlPayoutCents": 1365000,
+        "medisaveUsedCents": 135000,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-31-prior-annual-payout-195k-cap-binds",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-15",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "Prior policy-year payout $195,000 leaves only $5,000 annual room: $10k Ward C claimable capped at $5,000 payout"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_c",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "50",
+        "normalWardDays": "12",
+        "icuDays": "0",
+        "wardBillSgd": "10000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "2000.00",
+        "priorClaimableAccumulatedSgd": "200000.00",
+        "priorPolicyYearPayoutSgd": "195000.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 1000000,
+        "deductiblePayableCents": 0,
+        "coInsuranceCents": 30000,
+        "annualCapReductionCents": 470000,
+        "mshlPayoutCents": 500000,
+        "medisaveUsedCents": 500000,
+        "cashOutOfPocketCents": 0
+      }
+    },
+    {
+      "id": "sg-32-dec31-window-end-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "Active window end boundary 2026-12-31: SC 40 Ward B2 2 normal days $3,000 -> ded $2,500, co-ins $50, MSHL $450"
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_b2",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "40",
+        "normalWardDays": "2",
+        "icuDays": "0",
+        "wardBillSgd": "3000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 300000,
+        "deductiblePayableCents": 250000,
+        "coInsuranceCents": 5000,
+        "mshlPayoutCents": 45000,
+        "medisaveUsedCents": 226000,
+        "cashOutOfPocketCents": 29000
+      }
+    },
+    {
+      "id": "sg-33-dec01-window-start-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "sg-medishield-life-medisave-2026",
+      "evaluationDate": "2026-12-01",
+      "sourceRefs": [
+        "MOH-MSHL-Benefits-2026-12",
+        "MOH-MSHL-Claim-2026-06",
+        "CPF-Booklet-2026-12",
+        "CPF-MediSave-2026"
+      ],
+      "derivation": [
+        "Active window start boundary 2026-12-01: SC 40 Ward B2 2 normal days ,000 -> ded ,500, co-ins , MSHL "
+      ],
+      "input": {
+        "residency": "sc",
+        "setting": "inpatient",
+        "wardClass": "class_b2",
+        "daySurgeryTier": "ds_subsidised",
+        "outpatientType": "dialysis",
+        "outpatientTier": "subsidised",
+        "ageNextBirthday": "40",
+        "normalWardDays": "2",
+        "icuDays": "0",
+        "wardBillSgd": "3000.00",
+        "surgicalTable": "none",
+        "surgicalBillSgd": "0.00",
+        "implantBillSgd": "0.00",
+        "cdlMonthlyLimitSgd": "2000.00",
+        "priorDeductiblePaidSgd": "0.00",
+        "priorClaimableAccumulatedSgd": "0.00",
+        "priorPolicyYearPayoutSgd": "0.00",
+        "priorOutpatientMshlUsedSgd": "0.00",
+        "priorOutpatientMsvUsedSgd": "0.00",
+        "useMedisaveBalanceCap": "0",
+        "availableMedisaveBalanceSgd": "0.00"
+      },
+      "expected": {
+        "episodeClaimableCents": 300000,
+        "deductiblePayableCents": 250000,
+        "coInsuranceCents": 5000,
+        "mshlPayoutCents": 45000,
+        "medisaveUsedCents": 226000,
+        "cashOutOfPocketCents": 29000
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "8,600.00",
+        null
+      ],
+      "min": "0",
+      "max": "500000000",
+      "extra": [
+        [
+          "8600.00",
+          860000
+        ],
+        [
+          "5000.10",
+          500010
+        ],
+        [
+          "220000.00",
+          22000000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "SG-MSHL-AMOUNT: Strict SGD cents parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)"
+    },
+    "fields": {
+      "wardBillField": {
+        "field": "wardBillSgd",
+        "outputId": "mshlPayoutCents",
+        "evaluationDate": "2026-12-15",
+        "valid": [
+          "8600.00",
+          730750
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "5000000.01",
+            null
+          ],
+          [
+            "8,600.00",
+            null
+          ]
+        ],
+        "basis": "Daily ward & treatment bill 0.00..5,000,000.00 SGD"
+      },
+      "ageNextBirthdayField": {
+        "field": "ageNextBirthday",
+        "outputId": "annualDeductibleCents",
+        "evaluationDate": "2026-12-15",
+        "valid": [
+          "81",
+          275000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "121",
+            null
+          ],
+          [
+            "80.5",
+            null
+          ]
+        ],
+        "basis": "Age Next Birthday at start of policy year: integer 1..120 (<=80 vs >=81 cliff)"
+      },
+      "inpatientDaysGuard": {
+        "field": "normalWardDays",
+        "outputId": "episodeClaimableCents",
+        "evaluationDate": "2026-12-15",
+        "valid": [
+          {
+            "setting": "inpatient",
+            "normalWardDays": "2",
+            "icuDays": "8"
+          },
+          985000
+        ],
+        "cases": [
+          [
+            {
+              "setting": "inpatient",
+              "normalWardDays": "0",
+              "icuDays": "0"
+            },
+            null
+          ],
+          [
+            {
+              "setting": "inpatient",
+              "normalWardDays": "-1",
+              "icuDays": "1"
+            },
+            null
+          ],
+          [
+            {
+              "setting": "inpatient",
+              "normalWardDays": "367",
+              "icuDays": "0"
+            },
+            null
+          ]
+        ],
+        "basis": "Acute inpatient stay requires normalWardDays + icuDays >= 1"
+      },
+      "surgicalTableGuard": {
+        "field": "surgicalTable",
+        "outputId": "mshlPayoutCents",
+        "evaluationDate": "2026-12-15",
+        "valid": [
+          {
+            "surgicalTable": "6B",
+            "surgicalBillSgd": "1250.00"
+          },
+          730750
+        ],
+        "cases": [
+          [
+            {
+              "surgicalTable": "none",
+              "surgicalBillSgd": "1250.00"
+            },
+            null
+          ]
+        ],
+        "basis": "Non-outpatient surgicalBill > 0 requires valid TOSP table 1A..7C"
+      },
+      "priorDeductibleGuard": {
+        "field": "priorDeductiblePaidSgd",
+        "outputId": "deductiblePayableCents",
+        "evaluationDate": "2026-12-15",
+        "valid": [
+          {
+            "priorDeductiblePaidSgd": "500.00",
+            "priorClaimableAccumulatedSgd": "1750.00"
+          },
+          150000
+        ],
+        "cases": [
+          [
+            {
+              "priorDeductiblePaidSgd": "1000.00",
+              "priorClaimableAccumulatedSgd": "500.00"
+            },
+            null
+          ],
+          [
+            {
+              "priorDeductiblePaidSgd": "4500.01",
+              "priorClaimableAccumulatedSgd": "5000.00"
+            },
+            null
+          ]
+        ],
+        "basis": "Prior deductible paid cannot exceed prior cumulative claimable amount or $4,500 max"
+      },
+      "vwoDialysisGuard": {
+        "field": "outpatientTier",
+        "outputId": "mshlPayoutCents",
+        "evaluationDate": "2026-12-15",
+        "valid": [
+          {
+            "setting": "outpatient",
+            "outpatientType": "dialysis",
+            "outpatientTier": "vwo",
+            "wardBillSgd": "2000.00",
+            "surgicalTable": "none",
+            "surgicalBillSgd": "0.00"
+          },
+          112500
+        ],
+        "cases": [
+          [
+            {
+              "setting": "outpatient",
+              "outpatientType": "cancer_services",
+              "outpatientTier": "vwo",
+              "wardBillSgd": "2000.00",
+              "surgicalTable": "none",
+              "surgicalBillSgd": "0.00"
+            },
+            null
+          ]
+        ],
+        "basis": "Table H: VWO tier applies strictly to Kidney Dialysis / EPO"
+      },
+      "cdlLimitGuard": {
+        "field": "cdlMonthlyLimitSgd",
+        "outputId": "mshlPayoutCents",
+        "evaluationDate": "2026-12-15",
+        "valid": [
+          {
+            "setting": "outpatient",
+            "outpatientType": "cancer_drug_t1",
+            "outpatientTier": "subsidised",
+            "wardBillSgd": "2000.00",
+            "cdlMonthlyLimitSgd": "2000.00",
+            "surgicalTable": "none",
+            "surgicalBillSgd": "0.00"
+          },
+          135000
+        ],
+        "cases": [
+          [
+            {
+              "setting": "outpatient",
+              "outpatientType": "cancer_drug_t1",
+              "outpatientTier": "subsidised",
+              "wardBillSgd": "2000.00",
+              "cdlMonthlyLimitSgd": "199.99",
+              "surgicalTable": "none",
+              "surgicalBillSgd": "0.00"
+            },
+            null
+          ],
+          [
+            {
+              "setting": "outpatient",
+              "outpatientType": "cancer_drug_t2",
+              "outpatientTier": "subsidised",
+              "wardBillSgd": "2000.00",
+              "cdlMonthlyLimitSgd": "12800.01",
+              "surgicalTable": "none",
+              "surgicalBillSgd": "0.00"
+            },
+            null
+          ]
+        ],
+        "basis": "Table A: CDL monthly MediShield Life limit must be S$200.00..S$12,800.00"
+      },
+      "priorAnnualPayoutField": {
+        "field": "priorPolicyYearPayoutSgd",
+        "outputId": "mshlPayoutCents",
+        "evaluationDate": "2026-12-15",
+        "valid": [
+          "199000.00",
+          100000
+        ],
+        "cases": [
+          [
+            "200000.01",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ]
+        ],
+        "basis": "Policy-year MediShield Life claim cap is S$200,000.00"
+      }
+    },
+    "boundaries": {
+      "age80To81DeductibleCliff": {
+        "field": "ageNextBirthday",
+        "outputId": "annualDeductibleCents",
+        "evaluationDate": "2026-12-15",
+        "before": [
+          {
+            "ageNextBirthday": "79"
+          },
+          200000
+        ],
+        "at": [
+          {
+            "ageNextBirthday": "80"
+          },
+          200000
+        ],
+        "after": [
+          {
+            "ageNextBirthday": "81"
+          },
+          275000
+        ],
+        "basis": "Table J: Class C deductible transitions from $2,000 (<=80) to $2,750 (>=81)"
+      },
+      "coInsurance5kTierBoundary": {
+        "field": "wardBillSgd",
+        "outputId": "coIns5Cents",
+        "evaluationDate": "2026-12-15",
+        "before": [
+          {
+            "wardClass": "class_c",
+            "normalWardDays": "5",
+            "icuDays": "0",
+            "wardBillSgd": "4999.90",
+            "surgicalTable": "none",
+            "surgicalBillSgd": "0.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "wardClass": "class_c",
+            "normalWardDays": "5",
+            "icuDays": "0",
+            "wardBillSgd": "5000.00",
+            "surgicalTable": "none",
+            "surgicalBillSgd": "0.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "wardClass": "class_c",
+            "normalWardDays": "5",
+            "icuDays": "0",
+            "wardBillSgd": "5000.10",
+            "surgicalTable": "none",
+            "surgicalBillSgd": "0.00"
+          },
+          1
+        ],
+        "basis": "Table K & P2-01: 5% tier starts above $5,000.00; $0.10 * 5% = $0.005 rounds half-up to $0.01"
+      },
+      "deductibleThresholdBoundary": {
+        "field": "wardBillSgd",
+        "outputId": "mshlPayoutCents",
+        "evaluationDate": "2026-12-15",
+        "before": [
+          {
+            "wardClass": "class_c",
+            "normalWardDays": "2",
+            "icuDays": "0",
+            "wardBillSgd": "1999.00",
+            "surgicalTable": "none",
+            "surgicalBillSgd": "0.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "wardClass": "class_c",
+            "normalWardDays": "2",
+            "icuDays": "0",
+            "wardBillSgd": "2000.00",
+            "surgicalTable": "none",
+            "surgicalBillSgd": "0.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "wardClass": "class_c",
+            "normalWardDays": "2",
+            "icuDays": "0",
+            "wardBillSgd": "2010.00",
+            "surgicalTable": "none",
+            "surgicalBillSgd": "0.00"
+          },
+          900
+        ],
+        "basis": "Table J: Below/at $2,000 Ward C deductible pays $0; $2,010 pays $9.00 (90% of $10)"
+      },
+      "annual200kCapBoundary": {
+        "field": "priorPolicyYearPayoutSgd",
+        "outputId": "annualCapReductionCents",
+        "evaluationDate": "2026-12-15",
+        "before": [
+          {
+            "priorPolicyYearPayoutSgd": "192692.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "priorPolicyYearPayoutSgd": "192692.50"
+          },
+          0
+        ],
+        "after": [
+          {
+            "priorPolicyYearPayoutSgd": "192693.50"
+          },
+          100
+        ],
+        "basis": "Table A: Policy-year cap $200,000.00 binds when prior payout + $7,307.50 exceeds $200,000"
+      }
+    }
+  }
+}

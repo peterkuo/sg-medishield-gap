@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" data-region="SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Singapore 2026 MediShield Life Claim &amp; MediSave Out-of-Pocket Gap Calculator (MOH/CPF): separate ward/surgical pro-ration (Tables G/H/I), 2026 deductibles (incl. $500 outpatient deductible), 10/5/3% co-insurance, $200k policy-year cap, per-component MediSave caps — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Singapore MediShield Life &amp; MediSave Gap Calculator (2026)">
+  <meta property="og:description" content="Exact BigInt SGD-cent calculator for Singapore 2026 MediShield Life claims, per-component MediSave withdrawal limits, and out-of-pocket cash gap.">
+  <title>Singapore MediShield Life &amp; MediSave Gap Calculator (2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="SG">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+          <strong id="appTitle" data-text="appTitle">MediShield Life &amp; MediSave Gap</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">SG · 2026 MOH/CPF</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Switch language" data-aria-label="ariaSwitchLang" data-text="langToggleLabel">中文</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Notice: Active 2026 MOH/CPF Table A window (2026-12-01 to 2026-12-31) has passed or not started. Verify latest MOH/CPF limits (incl. 2027 Phase 2 deductibles).</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Saved data was unreadable or invalid. Default values active.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset storage</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections" data-aria-label="ariaSections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Result</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Inputs</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Breakdown</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Estimated Cash Out-of-Pocket Gap (2026)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Zero Cash Gap</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">S$0.00</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">MediShield Life pays S$7,307.50 (74%) · MediSave S$2,542.50</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barBillLabel">Total Bill</span>
+            <div class="bar-track"><span id="barBillFill" class="bar-fill is-info"></span></div>
+            <strong id="barBillVal" class="bar-val num" dir="ltr">S$9,850.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barMshlLabel">MediShield Life</span>
+            <div class="bar-track"><span id="barMshlFill" class="bar-fill is-winner"></span></div>
+            <strong id="barMshlVal" class="bar-val num accent-text" dir="ltr">S$7,307.50</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barMsvLabel">MediSave Used</span>
+            <div class="bar-track"><span id="barMsvFill" class="bar-fill is-net"></span></div>
+            <strong id="barMsvVal" class="bar-val num" dir="ltr">S$2,542.50</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCashLabel">Cash Gap</span>
+            <div class="bar-track"><span id="barCashFill" class="bar-fill is-warn"></span></div>
+            <strong id="barCashVal" class="bar-val num" dir="ltr">S$0.00</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiMshlLabel">MediShield Life Payout</span>
+            <strong id="mshlOut" class="num accent-text" dir="ltr">S$7,307.50</strong>
+            <small id="mshlSub" class="cell-sub num" dir="ltr">Claimable: S$9,850.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiMsvLabel">MediSave Usable</span>
+            <strong id="msvOut" class="num accent-text" dir="ltr">S$2,542.50</strong>
+            <small id="msvSub" class="cell-sub num" dir="ltr">Per-component cap: S$6,710.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDedLabel">Deductible Payable</span>
+            <strong id="dedOut" class="num" dir="ltr">S$2,000.00</strong>
+            <small id="dedSub" class="cell-sub num" dir="ltr">Policy yr: S$2,000.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCoinsLabel">Co-Insurance (10/5/3%)</span>
+            <strong id="coinsOut" class="num" dir="ltr">S$542.50</strong>
+            <small id="coinsSub" class="cell-sub num" dir="ltr">10% S$300 · 5% S$242.50</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Statutory Claim Breakdown (MOH / CPF 2026)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Active Rule</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowProRatedLabel">Pro-Rated Bill (Tables G/H/I)</td>
+                <td id="rowProRatedOut" class="num" dir="ltr">S$9,850.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowClaimableLabel">Claimable Within Limits (Table A)</td>
+                <td id="rowClaimableOut" class="num" dir="ltr">S$9,850.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowNonClaimLabel">Non-Claimable (Pro-Ration + Excess)</td>
+                <td id="rowNonClaimOut" class="num" dir="ltr">S$0.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowAfterMshlLabel">Patient Bill After MediShield Life</td>
+                <td id="rowAfterMshlOut" class="num" dir="ltr">S$2,542.50</td>
+              </tr>
+              <tr>
+                <td data-text="rowMsvCapLabel">Per-Component MediSave Cap</td>
+                <td id="rowMsvCapOut" class="num" dir="ltr">S$6,710.00</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copy Summary</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Export CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Print A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Share</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Include scenario</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Hospital Bill, Ward Class &amp; Policy-Year History</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Presets" data-aria-label="ariaPresets">
+          <button id="presetEx1Btn" type="button" class="chip-btn is-active" data-text="presetEx1">CPF Ex 1 · Ward C</button>
+          <button id="presetEx2Btn" type="button" class="chip-btn" data-text="presetEx2">CPF Ex 2 · Ward A</button>
+          <button id="presetEx3Btn" type="button" class="chip-btn" data-text="presetEx3">CPF Ex 3 · PR B2</button>
+          <button id="presetDialysisBtn" type="button" class="chip-btn" data-text="presetDialysis">Dialysis · $500 Ded</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="residencyLabel">Residency Status</span>
+            <select id="residencyIn">
+              <option value="sc" data-text="resSc">Singapore Citizen (SC)</option>
+              <option value="pr" data-text="resPr">Permanent Resident (PR)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="settingLabel">Care Setting</span>
+            <select id="settingIn">
+              <option value="inpatient" data-text="setInpatient">Acute Inpatient Stay</option>
+              <option value="day_surgery" data-text="setDaySurgery">Day Surgery</option>
+              <option value="outpatient" data-text="setOutpatient">Approved Outpatient</option>
+            </select>
+          </label>
+          <label id="wardClassWrap" class="field">
+            <span data-text="wardClassLabel">Ward Class</span>
+            <select id="wardClassIn">
+              <option value="class_c" data-text="wardC">Class C (Subsidised)</option>
+              <option value="class_b2" data-text="wardB2">Class B2 (Subsidised)</option>
+              <option value="class_b2_plus" data-text="wardB2Plus">Class B2+ (Subsidised)</option>
+              <option value="class_b1" data-text="wardB1">Class B1 (Non-Sub)</option>
+              <option value="class_a" data-text="wardA">Class A (Non-Sub)</option>
+              <option value="private" data-text="wardPrivate">Private Hospital</option>
+            </select>
+          </label>
+          <label id="dsTierWrap" class="field" hidden>
+            <span data-text="dsTierLabel">Day Surgery Tier</span>
+            <select id="daySurgeryTierIn">
+              <option value="ds_subsidised" data-text="dsSub">Public Subsidised</option>
+              <option value="ds_public_unsubsidised" data-text="dsPubUnsub">Public Non-Sub</option>
+              <option value="ds_private" data-text="dsPrivate">Private Hospital</option>
+            </select>
+          </label>
+          <label id="outTypeWrap" class="field" hidden>
+            <span data-text="outTypeLabel">Outpatient Treatment</span>
+            <select id="outpatientTypeIn">
+              <option value="dialysis" data-text="outDialysis">Kidney Dialysis ($1,750/mo)</option>
+              <option value="cancer_drug_t1" data-text="outCdlT1">CDL Cancer Drug Tier 1 ($600 MSV)</option>
+              <option value="cancer_drug_t2" data-text="outCdlT2">CDL Cancer Drug Tier 2 ($1,200 MSV)</option>
+              <option value="cancer_services" data-text="outCancerSvc">Cancer Drug Services ($4,500/yr)</option>
+              <option value="radio_external" data-text="outRadioExt">Radiotherapy External / PBT-1</option>
+              <option value="radio_brachy" data-text="outRadioBrachy">Brachytherapy / PBT-2</option>
+              <option value="radio_hemi" data-text="outRadioHemi">Hemi-Body Radiotherapy</option>
+              <option value="radio_stereo" data-text="outRadioStereo">Stereotactic / PBT-3</option>
+              <option value="radio_surgery" data-text="outRadioSurg">Radiosurgery / PBT-4</option>
+            </select>
+          </label>
+          <label id="outTierWrap" class="field" hidden>
+            <span data-text="outTierLabel">Outpatient Subsidy Tier</span>
+            <select id="outpatientTierIn">
+              <option value="subsidised" data-text="outSub">Public Subsidised</option>
+              <option value="non_subsidised" data-text="outNonSub">Public Non-Sub</option>
+              <option value="private" data-text="outPrivate">Private Clinic / Hospital</option>
+              <option value="vwo" data-text="outVwo">VWO (Dialysis Only)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="ageLabel">Age Next Birthday (Policy Year Start)</span>
+            <input id="ageNextBirthdayIn" type="text" inputmode="numeric" autocomplete="off" value="35">
+          </label>
+          <label id="normalDaysWrap" class="field">
+            <span data-text="normalDaysLabel">Normal Ward Days</span>
+            <input id="normalWardDaysIn" type="text" inputmode="numeric" autocomplete="off" value="2">
+          </label>
+          <label id="icuDaysWrap" class="field">
+            <span data-text="icuDaysLabel">ICU Days</span>
+            <input id="icuDaysIn" type="text" inputmode="numeric" autocomplete="off" value="8">
+          </label>
+          <label class="field span-2">
+            <span data-text="wardBillLabel">Ward / Hospital / Outpatient Bill (S$)</span>
+            <input id="wardBillIn" type="text" inputmode="decimal" autocomplete="off" value="8600.00">
+          </label>
+          <label id="cdlLimitWrap" class="field span-2" hidden>
+            <span data-text="cdlLimitLabel">CDL Monthly MSHL Limit (S$200–$12,800)</span>
+            <input id="cdlMonthlyLimitIn" type="text" inputmode="decimal" autocomplete="off" value="2000.00">
+          </label>
+        </div>
+
+        <details id="surgSection" class="sub-section" open>
+          <summary data-text="surgSectionTitle">Surgical Procedure (TOSP 1A–7C) &amp; Implants</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="surgTableLabel">Surgical Table (TOSP)</span>
+              <select id="surgicalTableIn">
+                <option value="none" data-text="surgNone">None</option>
+                <option value="1A">1A ($240)</option>
+                <option value="1B">1B ($420)</option>
+                <option value="1C">1C ($490)</option>
+                <option value="2A">2A ($760)</option>
+                <option value="2B">2B ($1,120)</option>
+                <option value="2C">2C ($1,120)</option>
+                <option value="3A">3A ($1,390)</option>
+                <option value="3B">3B ($1,740)</option>
+                <option value="3C">3C ($1,920)</option>
+                <option value="4A">4A ($2,310 / $2,380)</option>
+                <option value="4B">4B ($2,370 / $2,440)</option>
+                <option value="4C">4C ($2,460 / $2,540)</option>
+                <option value="5A">5A ($2,700 / $2,610)</option>
+                <option value="5B">5B ($3,270 / $2,660)</option>
+                <option value="5C">5C ($3,270 / $2,770)</option>
+                <option value="6A">6A ($3,540 / $3,260)</option>
+                <option value="6B" selected>6B ($3,540 / $3,610)</option>
+                <option value="6C">6C ($3,540 / $3,960)</option>
+                <option value="7A">7A ($3,900 / $4,340)</option>
+                <option value="7B">7B ($3,900 / $4,830)</option>
+                <option value="7C">7C ($3,900 / $5,290)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="surgBillLabel">Surgical Procedure Bill (S$)</span>
+              <input id="surgicalBillIn" type="text" inputmode="decimal" autocomplete="off" value="1250.00">
+            </label>
+            <label class="field span-2">
+              <span data-text="implantBillLabel">Implant Bill (S$ · Max $7,000 MSHL)</span>
+              <input id="implantBillIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <details class="sub-section">
+          <summary data-text="priorSectionTitle">Prior Policy-Year Claims &amp; MediSave Balance</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="priorDedLabel">Prior Deductible Paid This Policy Yr (S$)</span>
+              <input id="priorDeductiblePaidIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field">
+              <span data-text="priorClaimLabel">Prior Cumulative Claimable This Yr (S$)</span>
+              <input id="priorClaimableAccumulatedIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field">
+              <span data-text="priorPayoutLabel">Prior MSHL Payouts This Yr (Max $200k)</span>
+              <input id="priorPolicyYearPayoutIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field">
+              <span data-text="msvCapModeLabel">Apply Personal MediSave Balance Limit?</span>
+              <select id="useMedisaveBalanceCapIn">
+                <option value="0" data-text="noOption">No (Statutory Ceiling)</option>
+                <option value="1" data-text="yesOption">Yes (Cap at Balance)</option>
+              </select>
+            </label>
+            <label id="msvBalanceWrap" class="field span-2" hidden>
+              <span data-text="msvBalanceLabel">Available MediSave Balance (S$)</span>
+              <input id="availableMedisaveBalanceIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label id="priorOutMshlWrap" class="field" hidden>
+              <span data-text="priorOutMshlLabel">Prior Month/Cal-Yr Outpatient MSHL Used (S$)</span>
+              <input id="priorOutpatientMshlUsedIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label id="priorOutMsvWrap" class="field" hidden>
+              <span data-text="priorOutMsvLabel">Prior Month/Cal-Yr Outpatient MSV Used (S$)</span>
+              <input id="priorOutpatientMsvUsedIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">2026 MOH/CPF reference (MediShield Life only, excl. Integrated Shield Plans &amp; riders). Per-component MediSave caps apply without cross-allocation. Excludes multiple primary cancers, CTGTPs, psychiatric/community/short-stay/palliative wards, maternity (excl. serious complications), and announced 2027 Phase 2 deductibles.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Undo</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Help, Official Sources (SG 2026) &amp; Privacy</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close" data-aria-label="ariaClose">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Official Primary Sources (2026)</h3>
+        <p data-text="sourcesBody">MOH MediShield Life Benefits (Table A eff. 1 Dec 2026), MOH How to make a MediShield Life Claim (Table I Deductibles eff. 1 Jun 2026, Table J Co-insurance 10/5/3%), CPF Information Booklet on MediShield Life (published 1 Dec 2026; Tables A, G, H, I, J, K &amp; Examples 1–3), CPF Using MediSave for hospitalisation &amp; outpatient treatments.</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Calculation Rules &amp; Scope</h3>
+        <p data-text="assumptionsBody">Exact BigInt SGD-cent arithmetic (half-up cent rounding assumption). Separate pro-ration factors apply to ward/hospitalisation (Table G), surgical &amp; implants (Table I), and outpatient (Table H). MediSave caps are enforced strictly per component (unused surgical TOSP room never covers ward charges). Approved dependants: spouse, parent, grandparent (SC/PR), sibling (SC/PR), or child.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Save inputs locally on this device (default: off)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Save locally</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Clear saved data</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates &amp; Offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Update app</button>
+        <p data-text="browserUpdates">The app checks for updates when online.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="sg-medishield-gap-offline.html" data-text="downloadOffline">Download offline HTML</a>
+        <p data-text="downloadHelp">Save a single self-contained offline HTML file.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=sg-medishield-gap" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

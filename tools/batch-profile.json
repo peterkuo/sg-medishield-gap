@@ -1,0 +1,89 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "SG-MSHL-AMOUNT: Strict SGD cents parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)",
+      "regional": true
+    },
+    "wardBillField": {
+      "kind": "field",
+      "basis": "Daily ward & treatment bill 0.00..5,000,000.00 SGD",
+      "regional": true
+    },
+    "ageNextBirthdayField": {
+      "kind": "field",
+      "basis": "Age Next Birthday at start of policy year: integer 1..120 (<=80 vs >=81 cliff)",
+      "regional": true
+    },
+    "inpatientDaysGuard": {
+      "kind": "field",
+      "basis": "Acute inpatient stay requires normalWardDays + icuDays >= 1",
+      "regional": true
+    },
+    "surgicalTableGuard": {
+      "kind": "field",
+      "basis": "Non-outpatient surgicalBill > 0 requires valid TOSP table 1A..7C",
+      "regional": true
+    },
+    "priorDeductibleGuard": {
+      "kind": "field",
+      "basis": "Prior deductible paid cannot exceed prior cumulative claimable amount or $4,500 max",
+      "regional": true
+    },
+    "vwoDialysisGuard": {
+      "kind": "field",
+      "basis": "Table H: VWO tier applies strictly to Kidney Dialysis / EPO",
+      "regional": true
+    },
+    "cdlLimitGuard": {
+      "kind": "field",
+      "basis": "Table A: CDL monthly MediShield Life limit must be S$200.00..S$12,800.00",
+      "regional": true
+    },
+    "priorAnnualPayoutField": {
+      "kind": "field",
+      "basis": "Policy-year MediShield Life claim cap is S$200,000.00",
+      "regional": true
+    },
+    "age80To81DeductibleCliff": {
+      "kind": "boundary",
+      "basis": "Table J: Class C deductible transitions from $2,000 (<=80) to $2,750 (>=81)",
+      "regional": true
+    },
+    "coInsurance5kTierBoundary": {
+      "kind": "boundary",
+      "basis": "Table K & P2-01: 5% tier starts above $5,000.00; $0.10 * 5% = $0.005 rounds half-up to $0.01",
+      "regional": true
+    },
+    "deductibleThresholdBoundary": {
+      "kind": "boundary",
+      "basis": "Table J: Below/at $2,000 Ward C deductible pays $0; $2,010 pays $9.00 (90% of $10)",
+      "regional": true
+    },
+    "annual200kCapBoundary": {
+      "kind": "boundary",
+      "basis": "Table A: Policy-year cap $200,000.00 binds when prior payout + $7,307.50 exceeds $200,000",
+      "regional": true
+    }
+  }
+}

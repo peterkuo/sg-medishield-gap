@@ -1,0 +1,144 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": ["8,600.00", null],
+    "min": "0",
+    "max": "500000000",
+    "extra": [
+      ["8600.00", 860000],
+      ["5000.10", 500010],
+      ["220000.00", 22000000],
+      ["-1.00", null],
+      ["12.345", null]
+    ],
+    "basis": "SG-MSHL-AMOUNT: Strict SGD cents parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)"
+  },
+  "fields": {
+    "wardBillField": {
+      "field": "wardBillSgd",
+      "outputId": "mshlPayoutCents",
+      "evaluationDate": "2026-12-15",
+      "valid": ["8600.00", 730750],
+      "cases": [["", null], ["-1.00", null], ["5000000.01", null], ["8,600.00", null]],
+      "basis": "Daily ward & treatment bill 0.00..5,000,000.00 SGD"
+    },
+    "ageNextBirthdayField": {
+      "field": "ageNextBirthday",
+      "outputId": "annualDeductibleCents",
+      "evaluationDate": "2026-12-15",
+      "valid": ["81", 275000],
+      "cases": [["", null], ["0", null], ["121", null], ["80.5", null]],
+      "basis": "Age Next Birthday at start of policy year: integer 1..120 (<=80 vs >=81 cliff)"
+    },
+    "inpatientDaysGuard": {
+      "field": "normalWardDays",
+      "outputId": "episodeClaimableCents",
+      "evaluationDate": "2026-12-15",
+      "valid": [{ "setting": "inpatient", "normalWardDays": "2", "icuDays": "8" }, 985000],
+      "cases": [
+        [{ "setting": "inpatient", "normalWardDays": "0", "icuDays": "0" }, null],
+        [{ "setting": "inpatient", "normalWardDays": "-1", "icuDays": "1" }, null],
+        [{ "setting": "inpatient", "normalWardDays": "367", "icuDays": "0" }, null]
+      ],
+      "basis": "Acute inpatient stay requires normalWardDays + icuDays >= 1"
+    },
+    "surgicalTableGuard": {
+      "field": "surgicalTable",
+      "outputId": "mshlPayoutCents",
+      "evaluationDate": "2026-12-15",
+      "valid": [{ "surgicalTable": "6B", "surgicalBillSgd": "1250.00" }, 730750],
+      "cases": [
+        [{ "surgicalTable": "none", "surgicalBillSgd": "1250.00" }, null]
+      ],
+      "basis": "Non-outpatient surgicalBill > 0 requires valid TOSP table 1A..7C"
+    },
+    "priorDeductibleGuard": {
+      "field": "priorDeductiblePaidSgd",
+      "outputId": "deductiblePayableCents",
+      "evaluationDate": "2026-12-15",
+      "valid": [{ "priorDeductiblePaidSgd": "500.00", "priorClaimableAccumulatedSgd": "1750.00" }, 150000],
+      "cases": [
+        [{ "priorDeductiblePaidSgd": "1000.00", "priorClaimableAccumulatedSgd": "500.00" }, null],
+        [{ "priorDeductiblePaidSgd": "4500.01", "priorClaimableAccumulatedSgd": "5000.00" }, null]
+      ],
+      "basis": "Prior deductible paid cannot exceed prior cumulative claimable amount or $4,500 max"
+    },
+    "vwoDialysisGuard": {
+      "field": "outpatientTier",
+      "outputId": "mshlPayoutCents",
+      "evaluationDate": "2026-12-15",
+      "valid": [{ "setting": "outpatient", "outpatientType": "dialysis", "outpatientTier": "vwo", "wardBillSgd": "2000.00", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, 112500],
+      "cases": [
+        [{ "setting": "outpatient", "outpatientType": "cancer_services", "outpatientTier": "vwo", "wardBillSgd": "2000.00", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, null]
+      ],
+      "basis": "Table H: VWO tier applies strictly to Kidney Dialysis / EPO"
+    },
+    "cdlLimitGuard": {
+      "field": "cdlMonthlyLimitSgd",
+      "outputId": "mshlPayoutCents",
+      "evaluationDate": "2026-12-15",
+      "valid": [{ "setting": "outpatient", "outpatientType": "cancer_drug_t1", "outpatientTier": "subsidised", "wardBillSgd": "2000.00", "cdlMonthlyLimitSgd": "2000.00", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, 135000],
+      "cases": [
+        [{ "setting": "outpatient", "outpatientType": "cancer_drug_t1", "outpatientTier": "subsidised", "wardBillSgd": "2000.00", "cdlMonthlyLimitSgd": "199.99", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, null],
+        [{ "setting": "outpatient", "outpatientType": "cancer_drug_t2", "outpatientTier": "subsidised", "wardBillSgd": "2000.00", "cdlMonthlyLimitSgd": "12800.01", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, null]
+      ],
+      "basis": "Table A: CDL monthly MediShield Life limit must be S$200.00..S$12,800.00"
+    },
+    "priorAnnualPayoutField": {
+      "field": "priorPolicyYearPayoutSgd",
+      "outputId": "mshlPayoutCents",
+      "evaluationDate": "2026-12-15",
+      "valid": ["199000.00", 100000],
+      "cases": [
+        ["200000.01", null],
+        ["-1.00", null]
+      ],
+      "basis": "Policy-year MediShield Life claim cap is S$200,000.00"
+    }
+  },
+  "boundaries": {
+    "age80To81DeductibleCliff": {
+      "field": "ageNextBirthday",
+      "outputId": "annualDeductibleCents",
+      "evaluationDate": "2026-12-15",
+      "before": [{ "ageNextBirthday": "79" }, 200000],
+      "at": [{ "ageNextBirthday": "80" }, 200000],
+      "after": [{ "ageNextBirthday": "81" }, 275000],
+      "basis": "Table J: Class C deductible transitions from $2,000 (<=80) to $2,750 (>=81)"
+    },
+    "coInsurance5kTierBoundary": {
+      "field": "wardBillSgd",
+      "outputId": "coIns5Cents",
+      "evaluationDate": "2026-12-15",
+      "before": [{ "wardClass": "class_c", "normalWardDays": "5", "icuDays": "0", "wardBillSgd": "4999.90", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, 0],
+      "at": [{ "wardClass": "class_c", "normalWardDays": "5", "icuDays": "0", "wardBillSgd": "5000.00", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, 0],
+      "after": [{ "wardClass": "class_c", "normalWardDays": "5", "icuDays": "0", "wardBillSgd": "5000.10", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, 1],
+      "basis": "Table K & P2-01: 5% tier starts above $5,000.00; $0.10 * 5% = $0.005 rounds half-up to $0.01"
+    },
+    "deductibleThresholdBoundary": {
+      "field": "wardBillSgd",
+      "outputId": "mshlPayoutCents",
+      "evaluationDate": "2026-12-15",
+      "before": [{ "wardClass": "class_c", "normalWardDays": "2", "icuDays": "0", "wardBillSgd": "1999.00", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, 0],
+      "at": [{ "wardClass": "class_c", "normalWardDays": "2", "icuDays": "0", "wardBillSgd": "2000.00", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, 0],
+      "after": [{ "wardClass": "class_c", "normalWardDays": "2", "icuDays": "0", "wardBillSgd": "2010.00", "surgicalTable": "none", "surgicalBillSgd": "0.00" }, 900],
+      "basis": "Table J: Below/at $2,000 Ward C deductible pays $0; $2,010 pays $9.00 (90% of $10)"
+    },
+    "annual200kCapBoundary": {
+      "field": "priorPolicyYearPayoutSgd",
+      "outputId": "annualCapReductionCents",
+      "evaluationDate": "2026-12-15",
+      "before": [{ "priorPolicyYearPayoutSgd": "192692.00" }, 0],
+      "at": [{ "priorPolicyYearPayoutSgd": "192692.50" }, 0],
+      "after": [{ "priorPolicyYearPayoutSgd": "192693.50" }, 100],
+      "basis": "Table A: Policy-year cap $200,000.00 binds when prior payout + $7,307.50 exceeds $200,000"
+    }
+  }
+}
